@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,19 +12,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
 export const metadata: Metadata = {
-  title: "Shiplume: from message to doorstep",
+  title: "Shiplume — All Your Packages, One Cozy Trail",
   description:
-    "Turn messy chat orders from any app or marketplace into a clear, glowing trail from message to doorstep.",
+    "Track packages from Amazon, Temu, Shopee, Lazada, and 1,000+ couriers in one handcrafted Pop-Up Paper Diorama.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="night-sky min-h-full flex flex-col font-sans">{children}</body>
+      <body className="paper-canvas min-h-full flex flex-col font-sans text-foreground">
+        {children}
+      </body>
     </html>
   );
 }

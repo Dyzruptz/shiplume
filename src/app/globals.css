@@ -1,34 +1,27 @@
 @import "tailwindcss";
 
 /*
-  Shiplume theme: "lighthouse at night"
-  - deep navy background, warm amber glow for the active step
-  - light mode tokens are prepared (see .light) for a later toggle
+  Shiplume theme: "Pop-Up Paper Diorama" (warm daytime papercraft)
+  Cream cardstock, layered sage greens, kraft brown parcels, terracotta accents.
 */
 :root {
-  --background: #060a18;
-  --surface: #0d1430;
-  --surface-2: #131c3f;
-  --border: #1f2a55;
-  --foreground: #e8ecff;
-  --muted: #8b95c2;
-  --glow: #ffb547;
-  --glow-soft: #ffd58a;
-  --sea: #3cc7ff;
-  --danger: #ff6b7d;
-  --ok: #4ade80;
-}
+  --background: #f5efe3;
+  --surface: #fffdf7;
+  --surface-2: #ede4d3;
+  --border: #ddd0ba;
+  --foreground: #231e19;
+  --muted: #6e6357;
 
-.light {
-  --background: #f7f8fc;
-  --surface: #ffffff;
-  --surface-2: #eef1fa;
-  --border: #d9def0;
-  --foreground: #0b1230;
-  --muted: #55608a;
-  --glow: #e08a00;
-  --glow-soft: #b86e00;
-  --sea: #0077b6;
+  --sage: #3f6d4e;
+  --sage-dark: #284b34;
+  --sage-light: #89b092;
+  --kraft: #d7a162;
+  --kraft-dark: #b67d3d;
+  --terracotta: #d9643a;
+  --terracotta-dark: #b34924;
+  --sun: #f3b562;
+  --ok: #2f7d4b;
+  --danger: #c7433a;
 }
 
 @theme inline {
@@ -38,13 +31,19 @@
   --color-border: var(--border);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-glow: var(--glow);
-  --color-glow-soft: var(--glow-soft);
-  --color-sea: var(--sea);
-  --color-danger: var(--danger);
+  --color-sage: var(--sage);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage-light: var(--sage-light);
+  --color-kraft: var(--kraft);
+  --color-kraft-dark: var(--kraft-dark);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-sun: var(--sun);
   --color-ok: var(--ok);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
 }
 
 html {
@@ -52,26 +51,89 @@ html {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
 }
 
-/* Soft starry night backdrop */
-.night-sky {
-  background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(255, 181, 71, 0.12), transparent 60%),
-    radial-gradient(800px 400px at 90% 20%, rgba(60, 199, 255, 0.08), transparent 60%),
-    var(--background);
+/* Warm sunlit paper backdrop with subtle dot-grid craft mat texture */
+.paper-canvas {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(900px 500px at 50% -10%, rgba(243, 181, 98, 0.25), transparent 65%),
+    radial-gradient(600px 400px at 95% 20%, rgba(137, 176, 146, 0.2), transparent 60%),
+    radial-gradient(rgba(35, 30, 25, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
-.glow-text {
-  text-shadow: 0 0 24px rgba(255, 181, 71, 0.55);
-}
-
-.glow-ring {
+/* Stacked cardstock elevation */
+.paper-card {
+  background-color: var(--surface);
+  border: 1.5px solid var(--border);
   box-shadow:
-    0 0 0 1px rgba(255, 181, 71, 0.5),
-    0 0 24px rgba(255, 181, 71, 0.35);
+    0 2px 0 var(--border),
+    0 8px 20px -6px rgba(56, 42, 26, 0.14);
+}
+
+.paper-stack {
+  position: relative;
+}
+
+.paper-stack::before {
+  content: "";
+  position: absolute;
+  inset: 6px -4px -6px 4px;
+  border-radius: inherit;
+  background-color: var(--surface-2);
+  border: 1.5px solid var(--border);
+  z-index: -1;
+}
+
+/* Tactile uiverse-inspired pushable paper tab button */
+.paper-btn {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms ease;
+}
+
+.paper-btn-primary {
+  background-color: var(--terracotta);
+  color: #fffdf7;
+  border: 1.5px solid var(--terracotta-dark);
+  box-shadow: 0 4px 0 var(--terracotta-dark), 0 8px 16px -4px rgba(179, 73, 36, 0.35);
+}
+
+.paper-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--terracotta-dark), 0 12px 20px -4px rgba(179, 73, 36, 0.38);
+}
+
+.paper-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--terracotta-dark), 0 2px 6px -2px rgba(179, 73, 36, 0.3);
+}
+
+.paper-btn-secondary {
+  background-color: var(--surface);
+  color: var(--foreground);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 4px 0 var(--border), 0 6px 14px -4px rgba(56, 42, 26, 0.12);
+}
+
+.paper-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--border), 0 10px 18px -4px rgba(56, 42, 26, 0.16);
+}
+
+.paper-btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+/* Drop shadow for SVG papercraft cutout layers */
+.cutout-shadow {
+  filter: drop-shadow(0 6px 8px rgba(35, 28, 20, 0.22));
+}
+
+.cutout-shadow-soft {
+  filter: drop-shadow(0 3px 4px rgba(35, 28, 20, 0.16));
 }
 
 @media (prefers-reduced-motion: reduce) {
