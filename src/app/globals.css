@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  Shiplume theme: "lighthouse at night"
+  - deep navy background, warm amber glow for the active step
+  - light mode tokens are prepared (see .light) for a later toggle
+*/
+:root {
+  --background: #060a18;
+  --surface: #0d1430;
+  --surface-2: #131c3f;
+  --border: #1f2a55;
+  --foreground: #e8ecff;
+  --muted: #8b95c2;
+  --glow: #ffb547;
+  --glow-soft: #ffd58a;
+  --sea: #3cc7ff;
+  --danger: #ff6b7d;
+  --ok: #4ade80;
+}
+
+.light {
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef1fa;
+  --border: #d9def0;
+  --foreground: #0b1230;
+  --muted: #55608a;
+  --glow: #e08a00;
+  --glow-soft: #b86e00;
+  --sea: #0077b6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-glow: var(--glow);
+  --color-glow-soft: var(--glow-soft);
+  --color-sea: var(--sea);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Soft starry night backdrop */
+.night-sky {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(255, 181, 71, 0.12), transparent 60%),
+    radial-gradient(800px 400px at 90% 20%, rgba(60, 199, 255, 0.08), transparent 60%),
+    var(--background);
+}
+
+.glow-text {
+  text-shadow: 0 0 24px rgba(255, 181, 71, 0.55);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(255, 181, 71, 0.5),
+    0 0 24px rgba(255, 181, 71, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
